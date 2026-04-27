@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Godseye – Encrypted Face Recognition Attendance</title>
+    <style>
+        body { text-align: center; font-family: Arial; margin-top: 20px; }
+        #video { border: 2px solid #333; border-radius: 10px; }
+        table { width: 50%; margin: 20px auto; border-collapse: collapse; }
+        th, td { padding: 10px; border-bottom: 1px solid #aaa; }
+        th { background: #222; color: white; }
+    </style>
+</head>
+<body>
+
+<h1>Secure Real-Time Encrypted Face Recognition Attendance</h1>
+
+<img id="video" src="{{ url_for('video_feed') }}" width="640">
+
+<h2>Today's Attendance</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Time</th>
+        </tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+</table>
+
+<script>
+async function loadAttendance() {
+    const res = await fetch("/attendance");
+    const data = await res.json();
+
+    const tbody = document.getElementById("tbody");
+    tbody.innerHTML = "";
+
+    for (const name in data) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${name}</td>
+            <td>${data[name]}</td>
+        `;
+        tbody.appendChild(row);
+    }
+}
+
+setInterval(loadAttendance, 5000);
+loadAttendance();
+</script>
+
+</body>
+</html>
